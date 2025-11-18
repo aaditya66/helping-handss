@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply as Plumber | Helping Hands</title>
+
+    <!-- Bootstrap & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/adopt.css' %}">
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background-color: #212529;
+        }
+        .navbar a {
+            color: #fff !important;
+            font-weight: 500;
+        }
+        .navbar a span {
+            color: #ffb703;
+        }
+
+        .apply-card {
+            border: none;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+
+        .apply-form .form-control, .apply-form .form-select {
+            border-radius: 0.75rem;
+            padding: 0.9rem 1.1rem;
+            font-size: 1rem;
+            border: 1px solid #dee2e6;
+            background-color: #fff;
+            transition: 0.3s;
+        }
+        .apply-form .form-control:focus, .apply-form .form-select:focus {
+            border-color: #ffb703;
+            box-shadow: 0 0 0 0.2rem rgba(255,183,3,0.2);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .btn-apply {
+            background-color: #ffb703;
+            border: none;
+            border-radius: 0.6rem;
+            padding: 0.8rem 2rem;
+            color: #000;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+        .btn-apply:hover {
+            background-color: #ffa600;
+        }
+
+        h3 {
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .section-title {
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
+            color: #ffb703;
+        }
+
+        .sub-text {
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .gender-group label {
+            margin-right: 1.5rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Messages -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm py-3 px-4">
+        <a href="{% url 'user' %}" class="navbar-brand"><span>H</span>elping Hands</a>
+        <div class="ms-auto">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="{% url 'user' %}" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="{% url 'adopt' %}" class="nav-link">Buy</a></li>
+                <li class="nav-item"><a href="{% url 'hire' %}" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                <li class="nav-item"><a href="{% url 'apply_form' %}" class="nav-link active">Apply</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Apply Form Section -->
+    <section class="mt-5 mb-5">
+        <div class="container">
+            <div class="apply-card">
+                <div class="row g-0">
+                    <!-- Left Image -->
+                    <div class="col-lg-6 d-none d-lg-block">
+                        <img src="{% static 'images/work.webp' %}" alt="Apply for Work"
+                             class="img-fluid w-100 h-100" style="object-fit: cover;">
+                    </div>
+
+                    <!-- Right Form -->
+                    <div class="col-lg-6 p-5 apply-form">
+                        <h3 class="section-title">Join Our Team</h3>
+                        <p class="sub-text">Fill out the form below to become one of our trusted plumbers.</p>
+
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            {% if form.errors %}
+                                <div class="alert alert-danger mb-3">
+                                    <ul class="mb-0">
+                                        {% for field in form %}
+                                            {% for error in field.errors %}
+                                                <li>{{ field.label }}: {{ error }}</li>
+                                            {% endfor %}
+                                        {% endfor %}
+                                        {% for error in form.non_field_errors %}
+                                            <li>{{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+
+                            <!-- Name -->
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">First Name</label>
+                                    {{ form.fname }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name</label>
+                                    {{ form.lname }}
+                                </div>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                {{ form.address }}
+                            </div>
+
+                            <!-- Gender -->
+                            <div class="mb-4 gender-group">
+                                <label class="form-label d-block mb-2">Gender</label>
+                                {{ form.gender }}
+                            </div>
+
+                            <!-- State & Work -->
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">State</label>
+                                    {{ form.state }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Work Type</label>
+                                    {{ form.work }}
+                                </div>
+                            </div>
+
+                            <!-- DOB -->
+                            <div class="mb-3">
+                                <label class="form-label">Date of Birth</label>
+                                {{ form.DOB }}
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                {{ form.email }}
+                            </div>
+
+                            <!-- Mobile -->
+                            <div class="mb-4">
+                                <label class="form-label">Mobile Number</label>
+                                {{ form.mobile }}
+                            </div>
+
+                            <!-- Button -->
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-apply w-75 py-2">Submit Application</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

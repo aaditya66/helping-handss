@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/adopt.css' %}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <title>Helping Hands | Home</title>
+</head>
+
+<body style="overflow: hidden; font-family: 'Poppins', sans-serif;">
+
+    <!-- Django Messages -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Navbar Section Start -->
+    <nav class="navbar navbar-expand-sm fixed-top">
+        <a href="{% url 'user' %}" class="navbar-brand"><span>H</span>elping Hands</a>
+        <div>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="{% url 'user' %}" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="{% url 'adopt' %}" class="nav-link">Buy</a></li>
+                <li class="nav-item"><a href="{% url 'hire' %}" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                <li class="nav-item"><a href="{% url 'apply_form' %}" class="nav-link">Apply</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Navbar Section End -->
+
+    <!-- Header / Hero Section -->
+    <section>
+        <div class="header">
+            <div>
+                <div class="img"></div>
+                <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" data-bs-interval="10000">
+                            <img src="{% static 'images/home.webp' %}" class="d-block w-100" alt="Plumbing Hero" style="height: 100%;">
+                        </div>
+                    </div>
+                </div>
+                <div class="Overlay"></div>
+            </div>
+
+            <div class="Content1 text-center text-white">
+                <h1>Your Plumbing<br>Professionals</h1>
+                <p class="mt-3">Reliable service, trusted quality, and 24/7 support — we’ve got you covered!</p>
+                <a href="{% url 'adopt' %}">
+                    <button class="btn1 mt-3 btn btn-primary">EXPLORE</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>

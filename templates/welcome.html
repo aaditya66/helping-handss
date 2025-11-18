@@ -1,0 +1,347 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/adopt.css' %}">
+    <title>Register</title>
+</head>
+
+<body style="background-color:#9A616D;">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <nav class="navbar navbar-expand-sm scroll">
+        <a href="#" class="navbar-brand"><span>H</span>elping Hands</a>
+        <div>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="{% url 'user' %}" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="{% url 'adopt' %}" class="nav-link">Buy</a></li>
+                <li class="nav-item"><a href="{% url 'hire' %}" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                <li class="nav-item"><a href="{% url 'apply_form' %}" class="nav-link">Apply</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section>
+        <div class="container py-2 h-80">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+                <div class="col col-xl-10">
+                    <div class="card" style="border-radius:1rem;height:650px;">
+                        <div class="row g-0">
+                            <div class="col-md-6 col-lg-5 d-none d-md-block">
+                                <img src="{% static 'images/register.webp' %}" alt="register"
+                                     class="img-fluid" style="border-radius:1rem 0 0 1rem;height:650px;" />
+                            </div>
+                            <div class="col-md-6 col-lg-7 d-flex align-items-center">
+                                <div class="card-body p-4 p-lg-5 text-black">
+                                    <div class="d-flex align-items-center mb-3 pb-1">
+                                        <span class="h1 fw-bold mb-0">Helping Hands</span>
+                                    </div>
+                                    <h5 class="fw-normal mb-3 pb-3" style="letter-spacing:1px;">Create your account.</h5>
+
+                                    <form method="POST">
+                                        {% csrf_token %}
+                                        {% if form.errors %}
+                                            <div class="alert alert-danger">{{ form.errors }}</div>
+                                        {% endif %}
+
+                                        <div class="form-outline mb-4">
+                                            {{ form.username.label_tag }}
+                                            {{ form.username }}
+                                        </div>
+
+                                        <div class="form-outline mb-4">
+                                            {{ form.email.label_tag }}
+                                            {{ form.email }}
+                                        </div>
+
+                                        <div class="form-outline mb-4">
+                                            {{ form.password.label_tag }}
+                                            {{ form.password }}
+                                        </div>
+
+                                        <div class="pt-1 mb-4">
+                                            <input class="btn btn-dark btn-lg btn-block" type="submit" value="Sign Up">
+                                        </div>
+
+                                        <p class="mb-5 pb-lg-2" id="signup" style="color:#393f81;">
+                                            Already have an account?
+                                            <a href="{% url 'login' %}" style="color:#393f81;">Login here</a>
+                                        </p>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html> {% endcomment %}
+
+
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/adopt.css' %}">
+    <title>Register | Helping Hands</title>
+</head>
+
+<body style="background-color: #9A616D; font-family: 'Poppins', sans-serif;">
+
+    <!-- Django Messages -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm scroll">
+        <a href="{% url 'user' %}" class="navbar-brand"><span>H</span>elping Hands</a>
+        <div>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="{% url 'user' %}" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="{% url 'adopt' %}" class="nav-link">Buy</a></li>
+                <li class="nav-item"><a href="{% url 'hire' %}" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                <li class="nav-item"><a href="{% url 'apply_form' %}" class="nav-link">Apply</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Registration Form Section -->
+    <section class="mt-4">
+        <div class="container py-2 h-80">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+                <div class="col col-xl-10">
+                    <div class="card shadow-lg" style="border-radius: 1rem; height: 650px;">
+                        <div class="row g-0">
+                            <div class="col-md-6 col-lg-5 d-none d-md-block">
+                                <img src="{% static 'images/register.webp' %}" alt="Register"
+                                     class="img-fluid" style="border-radius: 1rem 0 0 1rem; height: 650px;" />
+                            </div>
+                            <div class="col-md-6 col-lg-7 d-flex align-items-center">
+                                <div class="card-body p-4 p-lg-5 text-black">
+
+                                    <div class="d-flex align-items-center mb-3 pb-1">
+                                        <span class="h1 fw-bold mb-0">Helping Hands</span>
+                                    </div>
+
+                                    <h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;">Create your account</h5>
+
+                                    <form method="POST">
+                                        {% csrf_token %}
+
+                                        <!-- Show Django form errors -->
+                                        {% if form.errors %}
+                                            <div class="alert alert-danger">
+                                                <ul class="mb-0">
+                                                    {% for field in form %}
+                                                        {% for error in field.errors %}
+                                                            <li>{{ field.label }}: {{ error }}</li>
+                                                        {% endfor %}
+                                                    {% endfor %}
+                                                    {% for error in form.non_field_errors %}
+                                                        <li>{{ error }}</li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                        {% endif %}
+
+                                        <!-- Username -->
+                                        <div class="form-outline mb-4">
+                                            {{ form.username.label_tag }}
+                                            {{ form.username }}
+                                        </div>
+
+                                        <!-- Email -->
+                                        <div class="form-outline mb-4">
+                                            {{ form.email.label_tag }}
+                                            {{ form.email }}
+                                        </div>
+
+                                        <!-- Password -->
+                                        <div class="form-outline mb-4">
+                                            {{ form.password.label_tag }}
+                                            {{ form.password }}
+                                        </div>
+
+                                        <div class="pt-1 mb-4">
+                                            <input class="btn btn-dark btn-lg w-100" type="submit" value="Sign Up">
+                                        </div>
+
+                                        <p class="mb-5 pb-lg-2" id="signup" style="color: #393f81;">
+                                            Already have an account?
+                                            <a href="{% url 'login' %}" style="color: #393f81;">Login here</a>
+                                        </p>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+</body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/adopt.css' %}">
+    <title>Helping Hands | Home</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #fff !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+        .navbar-brand span {
+            color: #ff6600;
+        }
+        .navbar-nav .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #ff6600 !important;
+        }
+
+        /* Hero Section */
+        .header {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .header .img img {
+            object-fit: cover;
+            width: 100%;
+            height: 100vh;
+        }
+        .Overlay {
+            background: rgba(0, 0, 0, 0.45);
+            position: absolute;
+            inset: 0;
+        }
+        .Content1 {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            color: #fff;
+        }
+        .Content1 h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        .btn1 {
+            background-color: #ff6600;
+            border: none;
+            padding: 10px 25px;
+            color: #fff;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        .btn1:hover {
+            background-color: #e65c00;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm fixed-top">
+        <div class="container-fluid">
+            <a href="{% url 'user' %}" class="navbar-brand"><span>H</span>elping Hands</a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a href="{% url 'user' %}" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="{% url 'adopt' %}" class="nav-link">Buy</a></li>
+                <li class="nav-item"><a href="{% url 'hire' %}" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="{% url 'apply_form' %}" class="nav-link">Apply</a></li>
+                <li class="nav-item"><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section>
+        <div class="header">
+            <div class="img">
+                <img src="{% static 'images/home.webp' %}" alt="Plumbing Background">
+            </div>
+            <div class="Overlay"></div>
+            <div class="Content1">
+                <h1>Your Plumbing<br>Professionals</h1>
+                <p class="mt-3">Reliable service, trusted quality, and 24/7 support — we’ve got you covered!</p>
+                <a href="{% url 'hire' %}">
+                    <button class="btn1 mt-3">EXPLORE</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        // Optional: navbar color toggle on scroll
+        $(document).scroll(function() {
+            $(".navbar").toggleClass("scroll", $(this).scrollTop() > $(".navbar").height());
+        });
+    </script>
+
+</body>
+</html>
